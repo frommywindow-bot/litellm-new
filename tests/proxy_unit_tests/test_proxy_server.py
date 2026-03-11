@@ -257,6 +257,7 @@ def test_add_headers_to_request(litellm_key_header_name):
         "X-Custom-Header": "Custom-Value",
         "X-Stainless-Header": "Stainless-Value",
         "anthropic-beta": "beta-value",
+        "user-agent": "claude-cli/2.1.69 (external, cli)",
     }
     request = Request(scope={"type": "http"})
     request._url = URL(url="/chat/completions")
@@ -268,6 +269,7 @@ def test_add_headers_to_request(litellm_key_header_name):
     assert forwarded_headers == {
         "X-Custom-Header": "Custom-Value",
         "anthropic-beta": "beta-value",
+        "user-agent": "claude-cli/2.1.69 (external, cli)",
     }
 
 
